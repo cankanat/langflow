@@ -1,0 +1,126 @@
+{
+  "description": "Sample flow demonstrating the Image Generation component with OpenAI DALL-E and FLUX models",
+  "name": "Image Generation Demo",
+  "data": {
+    "nodes": [
+      {
+        "id": "chat_input-1",
+        "type": "ChatInput",
+        "position": {
+          "x": 100,
+          "y": 200
+        },
+        "data": {
+          "node": {
+            "template": {
+              "input_value": {
+                "value": "A serene mountain landscape at sunset"
+              }
+            },
+            "display_name": "Prompt Input"
+          }
+        }
+      },
+      {
+        "id": "image_gen-1",
+        "type": "ImageGeneration",
+        "position": {
+          "x": 400,
+          "y": 200
+        },
+        "data": {
+          "node": {
+            "template": {
+              "model": {
+                "value": "openai:gpt-image-1"
+              },
+              "prompt": {
+                "value": ""
+              },
+              "openai_api_key": {
+                "value": "OPENAI_API_KEY"
+              },
+              "size": {
+                "value": "1024x1024"
+              },
+              "num_images": {
+                "value": 1
+              }
+            },
+            "display_name": "OpenAI Image Generator"
+          }
+        }
+      },
+      {
+        "id": "image_gen-2",
+        "type": "ImageGeneration",
+        "position": {
+          "x": 400,
+          "y": 400
+        },
+        "data": {
+          "node": {
+            "template": {
+              "model": {
+                "value": "flux:flux-schnell"
+              },
+              "prompt": {
+                "value": ""
+              },
+              "flux_api_key": {
+                "value": "FLUX_API_KEY"
+              },
+              "width": {
+                "value": 1024
+              },
+              "height": {
+                "value": 768
+              },
+              "num_images": {
+                "value": 1
+              }
+            },
+            "display_name": "FLUX Image Generator"
+          }
+        }
+      },
+      {
+        "id": "chat_output-1",
+        "type": "ChatOutput",
+        "position": {
+          "x": 700,
+          "y": 300
+        },
+        "data": {
+          "node": {
+            "template": {},
+            "display_name": "Image Output"
+          }
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "edge-1",
+        "source": "chat_input-1",
+        "target": "image_gen-1",
+        "sourceHandle": "output",
+        "targetHandle": "prompt"
+      },
+      {
+        "id": "edge-2",
+        "source": "chat_input-1",
+        "target": "image_gen-2",
+        "sourceHandle": "output",
+        "targetHandle": "prompt"
+      },
+      {
+        "id": "edge-3",
+        "source": "image_gen-1",
+        "target": "chat_output-1",
+        "sourceHandle": "images",
+        "targetHandle": "input"
+      }
+    ]
+  }
+}
